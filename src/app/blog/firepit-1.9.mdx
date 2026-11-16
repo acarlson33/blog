@@ -1,0 +1,36 @@
+---
+title: "Introducing firepit version 1.9"
+date: "5/11/2026"
+author: "Autumn"
+description: "Firepit 1.9 version changes and updates"
+---
+
+Firepit version 1.9 isn't far away, I only have to wait a month you might have been saying to yourself. Well guess what, your wrong! HAH, got you!
+
+All jokes aside though, this update (Or the UI overhaul part of it at least), has been in the works for weeks. With all the planning already done, implementation didn't take too long in all honesty. The longer part was probably waiting for code reviews and the API changes. So without further ado, let's dive right in!
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">UI overhaul</h2>
+
+I'm sure your going to hate me for this, but I don't know how to get images to work in my blog because everything you're seeing is just MDX sob, so because of that, there will NOT be an associated image preview for your eyes, sorry about that folks.
+
+The UI update for firepit touches everything, and I mean everything. To be honest, most of the UI will stay the exact same, but there are some QoL changes.
+
+First, the header. It felt to crowded, so starting in firepit 1.9, I've condensed the status button, logout button, and theme selector into a sub-menu accesible by clicking on the pill with your pfp in it. Simple.
+
+Second, the chat page. As much as I liked the original notification setup, it makes the UI too cluttered, so starting in 1.9, notifications are accesible by the bell icon in the header, which will show a small preview of notifications, while having a link to a separate notifications page. Because of this implementation, there is no button like the chat or settings page buttons. I think that reduces clutter, and makes everything sleeker.
+
+Third, the chat page again. (There are a few changes to the UI bear with me). In the chat page where you can access your servers, the channel buttons were kind of ugly. For one, the pill look was terrible there. So now I've changed it. The pill look is less pronounced, though you can still see an outline if you hover or click. I also added an icon: A "#" for text and a megaphone for announcement channels, to mirror more of that discord-ish vibe I wanted. I also added a icon next to your servers that will display your server icon if you have one selected.
+
+Fourth, coloring. When thinking of "firepit", what I think of is a cozy firepit. So I wanted to use some more color, which is why I picked this chrome/orange looking color that kind of resembles flame. I think it fits a lot.
+
+Fifth, the icon. Firepit needs an actual icon. Not the vercel next.js default favicon crap. Starting in 1.9, I took the flame icon from an icon library, put it in an orange square, and called it done. Modern? yes, underwhelming? sure. But it works, it's not supposed to be the entire app of course!
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">API improvements</h2>
+
+Jokes on you, if this was just UI focused, it would be boring. Oh wait it's still boring, nevermind.
+
+The API improvements and additions are here to make sure the web app is ready for the mobile release for version 2. That's all it is.
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">What's next?</h2>
+
+The shit I've been putting off, a mobile app. Please don't expect anything until at LEAST june. Maybe even july. And because of the cost of publishing apps, it won't be open sourced until I can effectively prevent others from pretending to be me. Sorry, I don't want to take that risk, but it's not worth it. Once I've claimed my spot on the appstores with the official app, which could be a while, it won't be out. Although, I do plan on releasing an fdroid version eventually.

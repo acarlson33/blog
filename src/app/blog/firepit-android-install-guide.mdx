@@ -1,0 +1,60 @@
+---
+title: "Installing firepit mobile"
+date: "8/6/2026"
+author: "Autumn"
+description: "Installation guide for firepit mobile on android"
+---
+
+Welcome to the blog post that will help you install firepit mobile on your android phone.
+
+> Note: While firepit does **technically** support models of android phones like the Asus ZenFone 2 and Lenovo K80, utilizing these devices with firepit's self-updating system will NOT be supported due to lack of usage. You can however, build the x86_64 version of firepit for things like chromebooks and some old android phones yourself.
+
+# Step 1: Enable "Installing unknown apps"
+
+Before we can even download firepit, we have to be able to install apps from APKs. If you want to learn why firepit will only be distributed as an APK instead of on the playstore, you can learn so [here](/blog/why-I-wont-publish-on-play).
+
+Anyway, since there are many different android UIs, and the option could be in a different spot for different people, I leave you with this:
+
+On Pixels: Open settings > Tap "Apps" > "See all X Apps" (X is the number of apps you have installed ) > Click on "Google Chrome" or "Files" or your web browser/fileviewer of choice > Scroll to the bottom > Click "Install unknown apps" > Click "Allow from this source"
+
+On Samsung and other androids: Open settings > Tap "Apps" > Tap "Special App Access" > Install unknown apps > Click on the app of your choice
+
+# Step 2: Determine your CPU's arch
+
+Android has many different phone companies, that make many different phones, that have many different CPUs. Every CPU has something called an "Architecture" or "Arch", which determines what bytecode instructions the CPU supports. A majority of phones today usually run ARM64 or "arm64-v8a", but some budget phones use ARM32 or "armeabi-v7a".
+
+My tip is to double check before downloading anything; You don't want to download the wrong APK. You can find your CPU arch by googling your phone's model and CPU arch like this: "Samsung S25 CPU Arch". I reccomend checking geekbench, which will say, in this case "Geekbench 6.7.1 for Android AArch64". The part you're looking for is the "AArch64". The "AArch" part doesn't matter, but the "64" tells us that the CPU is 64 bit, and thus needs the ARM64 APK, which is "arm64-v8a".
+
+# Step 3: Download the APK
+
+Firepit is an open source app, meaning anyone can modify and distribute it. This can lead to people pretending to be official distributors, but then giving you an APK with malware in it. The only "Official" place to download firepit mobile, is from it's github repository, under the "firepit-chat" github organization. Or from the readonly repository under my account (I probably won't publish releases there but who knows). You can find the releases page on github [here](https://github.com/firepit-chat/firepit/releases/latest). That link will take you to the latest release, which will have two APKs attached as release artifacts. Do NOT download the .zip or .tar.gz file, as that contains a zip of the code, not a zip of the release artifacts.
+
+Once you get to the release page, scroll down and find the file titled `firepit-<YOUR ARCH HERE>.apk`. The `<YOUR ARCH HERE>` bit is where the arch for your phone goes. Either "arm64-v8a", or "armeabi-v7a". Click on the file name to download.
+
+Google chrome will say it's dangerous, but it's safe to download, I promise.
+
+# Step 4: Installation, finally
+
+Now you actually need to install firepit mobile. Depending on which app you gave access to install unknown apps, follow this:
+
+For chrome or web browser: If you gave your web browser permission, go to the downloads tab of your browser and execute the file to start the install process
+
+For file browser: If you gave your file browser permission, go to the downloads folder in the app (Generally that's where web browsers save downloaded files). Click on the file, and it should execute and begin installation.
+
+## Step 4.5: Installation prompt. Is firepit dangerous?
+
+Google play services might say "We haven't seen this developer before". That's ok. The google play security scan is optional, and you're welcome to do it. Firepit will turn up clean. But if you don't have time to wait, there should be an "other options" text that you can click, which opens up the choice to "Install without scanning". Just scan your fingerprint if you click without scanning to verify, and it's installed. If you opted for the scan, give it a minute, and then when it's safe, click install.
+
+# Step 5: Configuration
+
+Couple of things you want to do after signing in to your instance:
+
+Go to the app's settings. (Should be right most tab).
+
+Scroll down, and choose your caching setting. I reccomend agressive. Generally the cache won't take up much storage, so it shouldn't be an issue, but your welcome to select "none", the app might be slower though.
+
+Next, scroll up to push notifications. If you said yes to notifications, the tab should say enabled (You don't have to click). If it says "Disabled", grant the app permission for notifications by going into the submenu, toggling enable, accepting the permission, and then clicking save at the bottom.
+
+# Conclusion
+
+There you have it! You've succesfully installed firepit mobile!

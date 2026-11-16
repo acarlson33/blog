@@ -1,0 +1,50 @@
+---
+title: "Introducing firepit version 1.8"
+date: "5/5/2026"
+author: "Autumn"
+description: "Firepit 1.8 version changes and updates"
+---
+
+Welcome. It's been almost a month since 1.7 released, and boy do I have news.
+
+Version 1.8 is a major step in compatibility with discord, and includes major changes that improve the app's stability and functionality.
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">Features</h2>
+
+The features added in firepit 1.8 are the largest part of this release.
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">
+  Announcement Channels & Voice Channel scaffolding
+</h3>
+
+Starting in version 1.8, you can create a channel with different types. The currently usable types are "text" and "announcement". I also added a third "voice" type to act as a scaffold for eventual voice channel implementation, however, it is not accessible to users at the moment.
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">Messaging improvements </h3>
+
+Firepit 1.8 include enhancements to the messaging expeirence, which includes three new major features: markdown support, gif/sticker support & browser, and polls in messages.
+
+These changes mark a fundamental improvement in the app's ability to allow users to transmit information, and is a massive step forward in discord parity. Unfortunately, with the advent of the tenor API shutdown, the entire app is built on giphy as the gif searching backend. While we're sad to see the tenor API get shutdown, this means users will have access to a stable API and large library for their gif needs.
+
+Polls in messages will function similarly to discord polls the way it looks and functions.
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">
+  Server discovery and customization improvements
+</h3>
+
+Servers discovery and customization updates are continuing to bridge the existing discord parity gap with key improvements: private servers (hidden from discovery), server icons and descriptions in the server browser, and the ability for server owners to create channels and more. These features are intended to improve parity to discord, and are a major step in that direction.
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">Instance announcements</h3>
+
+Ever seen the official discord discord account? That's how they send messages to users in their DMs. Now firepit has something similar! Starting today, you can create an account, name it what you want, and as long as you provide the user ID, firepit will treat it as the announcement account, and allow you to send messages to users with that account.
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">Email verification</h3>
+
+Firepit has historically not cared about whether an email was valid or not. Which is fine for people if you don't care who makes an account. But sometimes, it does matter, so starting in firepit 1.8, instance owners can enable mandatory email verification for existing and new accounts via the feature flags section of the admin panel. The verification is handled through appwrite auth, so no action is needed on your behalf to make this update take effect.
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">Bug fixes</h2>
+
+Bug fixes are also important with any given release for a project. While most bugs won't be noticed by users, there were some bugs related to DM encryption addressed in 1.8, as well as improvements (kind of bug fixes) to firepit's use of realtime, which will masssivley improve the app's usability. While most of these changes might be hard to notice, there have been some UI bugs addressed in 1.8 as well, especially with the categories panel of server settings, which on large screens would overflow past the popup window's horizontal length, creating horizontal scroll. This has since been fixed.
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">What's next for 1.9?</h2>
+
+The next steps for firepit version 1.9 is the UI overhaul in prep for version 2, as well as the required APIs to make a working mobile app. As such, there will likely be few changes that will significantly change functionality.

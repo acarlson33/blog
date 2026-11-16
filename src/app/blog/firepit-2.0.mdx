@@ -1,0 +1,40 @@
+---
+title: "Introducing firepit version 2.0"
+date: "8/5/2026"
+author: "Autumn"
+description: "Firepit 2.0 version changes and updates"
+---
+
+It's been three months since my last firepit update blog post. I had no idea it would take this long, but it's finally here. Firepit 2.0 has dropped.
+
+# What's new?
+
+The mobile app, primarily, but there are some other nice changes that some people might find helpful.
+
+## Next.js updates
+
+I update next.js to 16.3, this did come in 2.0.3, which at the time of writing isn't out yet, but it's coming soon I promise!
+
+16.3 brings major improves to next.js performance, including the beta rust based react compiler, which cut build times for the app on my machine in half. (30sec to 15sec). Along with this, I have the typescript CLI enabled, cutting type checking times to about 3 seconds.
+
+16.3 brings loads of other performance improvements, and a new feature: "Partial prefetching", which should make firepit a tad faster.
+
+## Auth updates
+
+I was encountering issues with my instance that I deployed on appwrite sites, turns out, something was rewriting my Authorization headers to use basic, and removed the Bearer token, which broke mobile auth. Starting in 2.0, firepit primarily accepts/looks for `x-firepit-token` in the headers of requests that require auth, but it falls back to plain authorization headers.
+
+## Bug fixes
+
+Even though 1.9 was prep for 2.0's mobile app stuff, 1.9 is NOT compatible with the mobile app. A lot of the APIs have changed and adapted to the unique requirements of a mobile client. The app will refuse to connect to instances which identify as 1.9.0, and the connection would fail regardless due to API mismatches, sorry!
+
+# What's next for firepit?
+
+That does bring me into a topic that I've been needing to talk about for a little. I mean, sure firepit has come a long way, but I've got most features added. However, I have future plans! Here's what I'm looking at:
+
+1. General QoL features (Password reset API endpoint, email changing API endpoint, etc.)
+2. Instance communication (Instance A and B users can talk to each other)
+3. Desktop app
+
+# Help
+
+If you need help installing the firepit mobile app you can view [this](/blog/firepit-android-install-guide) post for a guide on how to install and setup firepit mobile on android.

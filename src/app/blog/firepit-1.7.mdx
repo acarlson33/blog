@@ -1,0 +1,55 @@
+---
+title: "Introducing firepit version 1.7"
+date: "4/11/2026"
+author: "Autumn"
+description: "Firepit 1.7 version changes and updates"
+---
+
+Welcome to the firepit version 1.7 update, with major new features, QoL improvements, and bug fixes. Let's get started.
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">Features</h2>
+
+Firepit 1.7 comes built in with new features, migrations, and improvements to improve the user expeirence.
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">1. Avatar customization </h3>
+
+Firepit 1.7 brings you brand new customization features for your profile and avatar.
+
+First, Profile backgrounds. Starting in firepit 1.7, you can set the background of your profile. You can choose between three options: one color, a gradient, or a custom image.
+
+Second, Avatar frames. Starting in firepit 1.7, you can even set a frame around your profile picture. While these don't include animations now, there will be support for this in the future. These assets require manaual uploading to the required storage bucket in appwrite, and are distributed with the repository in the `assets/*` folder starting in version 1.7.1 (This was accidental, 1.7.1 is a hotfix to include them for other instances, sorry about that).
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">2. Notifications </h3>
+
+Firepit 1.7 also improves upon the existing notification system, expanding it's reliability, improves the UI, and makes the latest features including digest v1.5, and per-message unread the default!
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">3. Moderation Improvements</h3>
+
+Firepit 1.7 comes with major moderation improvement for both server owners and instance maintainers.
+
+For server owners: Roles get a significant UI overhaul, and channel categories can be role scoped hiding them from users who don't have permission to access them.
+
+For instance maintainers: Moderation flows get some bug fixes and minor overhauls, and the new report system allows instance admins to make sure custom image backgrounds, and profile details are in compliance with their standards!
+
+<h3 className="text-2xl font-semibold pt-3 pb-3">4. Privacy and analytics </h3>
+
+Firepit 1.7 introduces posthog as a built in analytics provider for instance maintainers so they can help improve firepit, and understand how users utilize their software. Of course, this brings about privacy concerns, so starting in 1.7 aswell, there is a telemetry toggle in settings, and onboarding that allow you to disabled all tracking/collection aside from error catching (which remains required to profile stability. If telemetry is disabled, the data collected isn't associated with you, and provides only the minimum required information to posthog, and newrelic.)
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">Bug fixes </h2>
+
+Bug fixes were arguably the most important part of this update so here we go:
+
+1. Merged realtime to one single source of truth to reduce error flakyness
+2. Fixed DMs not loading because of query failiures
+3. Fixed other small bugs in the UI and other server functionality
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">Axios Post-mortem </h2>
+I'm including this security postmortem in this post because of the axios supply
+chain compromise in appwrite. As far as I'm currently aware, no infected
+versions were shipped with firepit.
+
+<h2 className="text-3xl font-semibold pt-3 pb-3">Conclusion </h2>
+Firepit 1.7 is action packed with updates to make it better for you. I can't
+wait for your feedback on the updates !! -Autumn
+
+Repo link: https://github.com/acarlson33/firepit
