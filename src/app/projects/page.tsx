@@ -15,13 +15,6 @@ const projects: Project[] = [
     repo: "https://github.com/acarlson33/blog",
   },
   {
-    title: "Kel",
-    description: "A note-taking app with Markdown support.",
-    tags: ["Next.js", "TypeScript", "Tailwind"],
-    link: "https://kel-web.vercel.app/",
-    repo: "https://github.com/Kel-app",
-  },
-  {
     title: "Rounding",
     description: "An npm package for rounding units.",
     tags: ["TypeScript"],
