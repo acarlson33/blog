@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { NowPlaying } from "now-playing-widget/react";
 
 export default function AboutPage() {
   return (
@@ -13,6 +16,10 @@ export default function AboutPage() {
           I&apos;m currently working with Next.js and TypeScript. This site is
           where I share projects and notes.
         </p>
+      </div>
+      <div className="mt-8">
+        <p className="mb-2">What I&apos;m listening to:</p>
+        <NowPlaying username="acarlson33" variant="card" position="inline" interval={10000} />
       </div>
       <div className="mt-8 flex gap-3">
         <Link

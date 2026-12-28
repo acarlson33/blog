@@ -27,3 +27,15 @@
     @apply bg-background text-foreground;
   }
 }
+
+now-playing {
+  --np-bg: #1e293b;
+  --np-bg-alt: #0f172a;
+  --np-fg: #f1f5f9;
+  --np-muted: #94a3b8;
+  --np-accent: #f472b6;
+  --np-border: #6b21a8;
+  --np-radius: 0.375rem;
+  --np-font: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --np-font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
