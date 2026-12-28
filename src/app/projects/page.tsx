@@ -6,7 +6,6 @@ type Project = {
   repo?: string;
 };
 
-//TODO: Add sonix player project eventually
 const projects: Project[] = [
   {
     title: "This site",
@@ -26,6 +25,13 @@ const projects: Project[] = [
     description: "A chat app built with Next.js and Appwrite.",
     tags: ["Next.js", "Appwrite", "Tailwind", "TypeScript"],
     repo: "https://github.com/acarlson33/firepit",
+  },
+  {
+    title: "Sonix-player",
+    description:
+      "My fork on sonix-os with added features and performance improvements.",
+    tags: ["Hiby r1", "LVGL? help me please", "DAP/Mp3 player"],
+    repo: "https://github.com/acarlson33/sonix-player",
   },
 ];
 
