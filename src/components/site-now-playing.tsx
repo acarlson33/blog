@@ -24,9 +24,7 @@ function setupMarquee(el: Element) {
   `;
   root.appendChild(style);
 
-  let ro: ResizeObserver | null = null;
   const apply = () => {
-    ro?.disconnect();
     const nodes: HTMLElement[] = [];
     const title = root.querySelector<HTMLElement>('[part="title"]');
     if (title) nodes.push(title);
@@ -58,18 +56,16 @@ function setupMarquee(el: Element) {
         node.style.setProperty("--np-marquee-dur", `${Math.max(7, overflow / 18)}s`);
         node.classList.add("np-overflow");
       }
-      ro?.observe(node);
-      if (parent) ro?.observe(parent);
     }
   };
 
-  ro = new ResizeObserver(() => requestAnimationFrame(apply));
   apply();
-  const obs = new MutationObserver(() => requestAnimationFrame(apply));
+  const obs = new MutationObserver(apply);
   obs.observe(root, { childList: true, subtree: true, characterData: true });
+  window.addEventListener("resize", apply);
   return () => {
     obs.disconnect();
-    ro?.disconnect();
+    window.removeEventListener("resize", apply);
   };
 }
 
