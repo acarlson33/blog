@@ -4,10 +4,8 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { NowPlaying } from "now-playing-widget/react";
 
-// World's genuinely most terrible marquee... proceed at your own risk
 function setupMarquee(el: Element) {
-  const root = (el as HTMLElement & { shadowRoot: ShadowRoot | null })
-    .shadowRoot;
+  const root = (el as HTMLElement & { shadowRoot: ShadowRoot | null }).shadowRoot;
   if (!root || root.querySelector("[data-np-marquee]")) return;
   const style = document.createElement("style");
   style.setAttribute("data-np-marquee", "");
@@ -20,14 +18,15 @@ function setupMarquee(el: Element) {
       overflow: visible !important;
       text-overflow: clip !important;
       display: inline-block !important;
-      animation: np-marquee var(--np-marquee-dur, 10s) ease-in-out infinite alternate;
+      animation: np-marquee var(--np-marquee-dur, 6s) ease-in-out infinite alternate;
       will-change: transform;
     }
   `;
   root.appendChild(style);
 
-  // Apply and pray
+  let ro: ResizeObserver | null = null;
   const apply = () => {
+    ro?.disconnect();
     const nodes: HTMLElement[] = [];
     const title = root.querySelector<HTMLElement>('[part="title"]');
     if (title) nodes.push(title);
@@ -50,29 +49,30 @@ function setupMarquee(el: Element) {
         delete parent.dataset.npClip;
       }
       const overflow = node.scrollWidth - node.clientWidth;
-      if (overflow > 4) {
-        const parent = node.parentElement as HTMLElement | null;
+      if (overflow > 1) {
         if (parent) {
           parent.style.overflow = "hidden";
           parent.dataset.npClip = "1";
         }
-        node.style.setProperty("--np-marquee-x", `-${overflow}px`);
-        node.style.setProperty(
-          "--np-marquee-dur",
-          `${Math.max(4, overflow / 30)}s`,
-        );
+        node.style.setProperty("--np-marquee-x", `-${overflow + 10}px`);
+        node.style.setProperty("--np-marquee-dur", `${Math.max(7, overflow / 18)}s`);
         node.classList.add("np-overflow");
       }
+      ro?.observe(node);
+      if (parent) ro?.observe(parent);
     }
   };
 
+  ro = new ResizeObserver(() => requestAnimationFrame(apply));
   apply();
-  const obs = new MutationObserver(apply);
+  const obs = new MutationObserver(() => requestAnimationFrame(apply));
   obs.observe(root, { childList: true, subtree: true, characterData: true });
-  return () => obs.disconnect();
+  return () => {
+    obs.disconnect();
+    ro?.disconnect();
+  };
 }
 
-// uhm... do your thing marquee!!
 function useMarquee() {
   useEffect(() => {
     const cleanups = new Map<Element, () => void>();
