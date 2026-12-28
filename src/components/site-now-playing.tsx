@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { NowPlaying } from "now-playing-widget/react";
 
+// World's genuinely most terrible marquee... proceed at your own risk
 function setupMarquee(el: Element) {
   const root = (el as HTMLElement & { shadowRoot: ShadowRoot | null })
     .shadowRoot;
@@ -25,6 +26,7 @@ function setupMarquee(el: Element) {
   `;
   root.appendChild(style);
 
+  // Apply and pray
   const apply = () => {
     const nodes: HTMLElement[] = [];
     const title = root.querySelector<HTMLElement>('[part="title"]');
@@ -70,6 +72,7 @@ function setupMarquee(el: Element) {
   return () => obs.disconnect();
 }
 
+// uhm... do your thing marquee!!
 function useMarquee() {
   useEffect(() => {
     const cleanups = new Map<Element, () => void>();
