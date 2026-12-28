@@ -14,6 +14,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// We're totally SEO optimized
 export const metadata: Metadata = {
   title: "Autumn's Cubbyhole",
   description: "Personal site and blog.",

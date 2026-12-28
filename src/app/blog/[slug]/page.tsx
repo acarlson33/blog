@@ -5,6 +5,9 @@ import remarkGfm from "remark-gfm";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 
+// Uh for the most part I couldn't tell you how any of this is stable or like..works? Good luck I guess.
+// TODO: Figure out how this works
+
 const options = {
   mdxOptions: {
     remarkPlugins: [remarkGfm],
@@ -25,7 +28,7 @@ export async function generateStaticParams() {
 function getPost({ slug }: { slug: string }) {
   const markdownFile = fs.readFileSync(
     path.join("./src/app/blog", `${slug}.mdx`),
-    "utf-8"
+    "utf-8",
   );
 
   const { data: frontMatter, content } = matter(markdownFile);
@@ -49,9 +52,14 @@ const mdxComponents = {
     <ul {...props} className="my-4 ml-6 list-disc space-y-2 text-slate-200" />
   ),
   ol: (props: React.ComponentProps<"ol">) => (
-    <ol {...props} className="my-4 ml-6 list-decimal space-y-2 text-slate-200" />
+    <ol
+      {...props}
+      className="my-4 ml-6 list-decimal space-y-2 text-slate-200"
+    />
   ),
-  li: (props: React.ComponentProps<"li">) => <li {...props} className="leading-7" />,
+  li: (props: React.ComponentProps<"li">) => (
+    <li {...props} className="leading-7" />
+  ),
   a: (props: React.ComponentProps<"a">) => (
     <a
       {...props}
@@ -74,7 +82,10 @@ const mdxComponents = {
     />
   ),
   code: (props: React.ComponentProps<"code">) => (
-    <code {...props} className="rounded bg-purple-900/40 px-1 py-0.5 text-pink-200" />
+    <code
+      {...props}
+      className="rounded bg-purple-900/40 px-1 py-0.5 text-pink-200"
+    />
   ),
   table: (props: React.ComponentProps<"table">) => (
     <div className="my-6 overflow-x-auto">
@@ -82,10 +93,16 @@ const mdxComponents = {
     </div>
   ),
   th: (props: React.ComponentProps<"th">) => (
-    <th {...props} className="border-b border-purple-900/60 px-3 py-2 text-left text-pink-200" />
+    <th
+      {...props}
+      className="border-b border-purple-900/60 px-3 py-2 text-left text-pink-200"
+    />
   ),
   td: (props: React.ComponentProps<"td">) => (
-    <td {...props} className="border-b border-purple-900/40 px-3 py-2 text-slate-200" />
+    <td
+      {...props}
+      className="border-b border-purple-900/40 px-3 py-2 text-slate-200"
+    />
   ),
   img: (props: React.ComponentProps<"img">) => (
     <img {...props} className="my-6 rounded-md border border-purple-900/60" />

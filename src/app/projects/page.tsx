@@ -6,6 +6,7 @@ type Project = {
   repo?: string;
 };
 
+//TODO: Add sonix player project eventually
 const projects: Project[] = [
   {
     title: "This site",

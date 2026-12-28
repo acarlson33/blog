@@ -19,7 +19,16 @@ export default function AboutPage() {
       </div>
       <div className="mt-8">
         <p className="mb-2">What I&apos;m listening to:</p>
-        <NowPlaying username="acarlson33" variant="card" position="inline" interval={10000} />
+        {
+          // New listenbrainz thing. Eventually want to add:
+          //TODO: turn it into pill when nothing is playing.
+        }
+        <NowPlaying
+          username="acarlson33"
+          variant="card"
+          position="inline"
+          interval={10000}
+        />
       </div>
       <div className="mt-8 flex gap-3">
         <Link
